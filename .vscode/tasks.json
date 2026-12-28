@@ -1,0 +1,115 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      // 開いているファイルの main/0 を実行する。
+      "label": "Prolog: 実行 (main/0)",
+      "type": "shell",
+      "command": "swipl",
+      "args": ["-g", "main", "-t", "halt", "${file}"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": {
+        // ERROR: [Thread main] /path/file.pl:1:8: Syntax error: ...
+        // という SWI-Prolog の書式に合わせた自前のマッチャ。
+        // ($swipl のような組み込みマッチャは存在しない)
+        "owner": "prolog",
+        "fileLocation": "absolute",
+        "pattern": {
+          "regexp": "^(ERROR|Warning):\\s+(?:\\[Thread \\S+\\]\\s+)?(\\/.+?):(\\d+):(?:(\\d+):)?\\s*(.+)$",
+          "severity": 1,
+          "file": 2,
+          "line": 3,
+          "column": 4,
+          "message": 5
+        }
+      }
+    },
+    {
+      // 開いているファイルの plunit テストを走らせる。
+      "label": "Prolog: テスト (run_tests)",
+      "type": "shell",
+      "command": "swipl",
+      "args": ["-g", "run_tests", "-t", "halt", "${file}"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "test", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": {
+        // ERROR: [Thread main] /path/file.pl:1:8: Syntax error: ...
+        // という SWI-Prolog の書式に合わせた自前のマッチャ。
+        // ($swipl のような組み込みマッチャは存在しない)
+        "owner": "prolog",
+        "fileLocation": "absolute",
+        "pattern": {
+          "regexp": "^(ERROR|Warning):\\s+(?:\\[Thread \\S+\\]\\s+)?(\\/.+?):(\\d+):(?:(\\d+):)?\\s*(.+)$",
+          "severity": 1,
+          "file": 2,
+          "line": 3,
+          "column": 4,
+          "message": 5
+        }
+      }
+    },
+    {
+      // ワークスペース内の test_*.pl をまとめて走らせる。
+      "label": "Prolog: 全テスト (test_*.pl)",
+      "type": "shell",
+      "command": "for f in test_*.pl; do echo \"--- $f ---\"; swipl -g run_tests -t halt \"$f\" || exit 1; done",
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": {
+        // ERROR: [Thread main] /path/file.pl:1:8: Syntax error: ...
+        // という SWI-Prolog の書式に合わせた自前のマッチャ。
+        // ($swipl のような組み込みマッチャは存在しない)
+        "owner": "prolog",
+        "fileLocation": "absolute",
+        "pattern": {
+          "regexp": "^(ERROR|Warning):\\s+(?:\\[Thread \\S+\\]\\s+)?(\\/.+?):(\\d+):(?:(\\d+):)?\\s*(.+)$",
+          "severity": 1,
+          "file": 2,
+          "line": 3,
+          "column": 4,
+          "message": 5
+        }
+      }
+    },
+    {
+      // 実行せずに読み込むだけ。構文エラー・未定義述語の確認用。
+      "label": "Prolog: 構文チェック (読み込みのみ)",
+      "type": "shell",
+      "command": "swipl",
+      "args": ["-g", "true", "-t", "halt", "${file}"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "silent", "panel": "dedicated", "clear": true },
+      "problemMatcher": {
+        // ERROR: [Thread main] /path/file.pl:1:8: Syntax error: ...
+        // という SWI-Prolog の書式に合わせた自前のマッチャ。
+        // ($swipl のような組み込みマッチャは存在しない)
+        "owner": "prolog",
+        "fileLocation": "absolute",
+        "pattern": {
+          "regexp": "^(ERROR|Warning):\\s+(?:\\[Thread \\S+\\]\\s+)?(\\/.+?):(\\d+):(?:(\\d+):)?\\s*(.+)$",
+          "severity": 1,
+          "file": 2,
+          "line": 3,
+          "column": 4,
+          "message": 5
+        }
+      }
+    },
+    {
+      // 開いているファイルを読み込んだ状態で対話トップレベルに入る。
+      // ?- で問い合わせ、?- gtrace. でグラフィカルトレーサ（xpce）。
+      "label": "Prolog: 対話セッション",
+      "type": "shell",
+      "command": "swipl",
+      "args": ["${file}"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "dedicated", "focus": true },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": []
+}

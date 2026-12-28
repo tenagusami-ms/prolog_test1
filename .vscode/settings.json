@@ -1,0 +1,42 @@
+{
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 1000,
+  // .pl は VS Code 組み込みの Perl 言語定義とも衝突するので、
+  // このワークスペースでは Prolog に固定する。
+  // (ユーザー設定ではなくワークスペース設定に置き、他の Perl には影響させない)
+  "files.associations": {
+    "*.pl": "prolog"
+  },
+
+  // New-VSC-Prolog が叩く処理系。PPA 版 SWI-Prolog 11.0.4 の位置。
+  "prolog.executablePath": "/usr/bin/swipl",
+  "prolog.dialect": "swi",
+
+  // 入力中に linter を走らせる（onType / onSave / never）。
+  "prolog.linter.run": "onType",
+  "prolog.linter.delay": 500,
+  // linter のメッセージを出力パネルにも出すと二重になるので出さない。
+  "prolog.linter.enableMsgInOutput": false,
+
+  // フォーマッタがカンマの後ろに空白を入れる。
+  "prolog.format.addSpace": true,
+
+  "[prolog]": {
+    // SWI-Prolog のスタイルガイドに合わせてインデント4、1行80桁。
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.rulers": [80],
+    // 語ベースの候補が拡張の述語補完に混ざるのを防ぐ。
+    "editor.wordBasedSuggestions": "off"
+  },
+
+  // code-runner (Ctrl+Alt+N) で main/0 を実行する。
+  "code-runner.executorMap": {
+    "prolog": "swipl -g main -t halt $fullFileName"
+  },
+  "code-runner.clearPreviousOutput": true,
+  "code-runner.saveFileBeforeRun": true,
+
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true
+}
