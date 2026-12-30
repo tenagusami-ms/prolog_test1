@@ -36,5 +36,10 @@
   "code-runner.saveFileBeforeRun": true,
 
   "files.insertFinalNewline": true,
-  "files.trimTrailingWhitespace": true
+  "files.trimTrailingWhitespace": true,
+  "cSpell.words": [
+    "findall",
+    "plunit",
+    "Whos"
+  ]
 }
