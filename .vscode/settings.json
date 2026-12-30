@@ -8,8 +8,6 @@
     "*.pl": "prolog"
   },
 
-  // New-VSC-Prolog が叩く処理系。PPA 版 SWI-Prolog 11.0.4 の位置。
-  "prolog.executablePath": "/usr/bin/swipl",
   "prolog.dialect": "swi",
 
   // 入力中に linter を走らせる（onType / onSave / never）。

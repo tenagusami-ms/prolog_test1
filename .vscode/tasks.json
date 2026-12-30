@@ -102,6 +102,7 @@
     {
       // 開いているファイルを読み込んだ状態で対話トップレベルに入る。
       // ?- で問い合わせ、?- gtrace. でグラフィカルトレーサ（xpce）。
+      // Mac の Homebrew 版には xpce が無く gtrace は使えないので、?- trace. を使う。
       "label": "Prolog: 対話セッション",
       "type": "shell",
       "command": "swipl",
