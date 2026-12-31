@@ -74,4 +74,31 @@ main :-
     format("3 mod Y = 1: Y = ~w~n", [Y6]),
 
     gcd(s(s(0)), s(s(s(0))), G),
-    format("gcd(2, 3) = G: G = ~w~n", [G]).
+    format("gcd(2, 3) = G: G = ~w~n", [G]),
+
+    %even(s(0)),
+    even(0),
+    even(s(s(0))),
+    odd(s(0)),
+    odd(s(s(s(0)))),
+    fib(0, F0),
+    format("fib(0) = F: F = ~w~n", [F0]),
+    fib(s(0), F1),
+    format("fib(1) = F: F = ~w~n", [F1]),
+    fib(s(s(0)), F2),
+    format("fib(2) = F: F = ~w~n", [F2]),
+    fib(s(s(s(0))), F3),
+    format("fib(3) = F: F = ~w~n", [F3]),
+    fib(s(s(s(s(0)))), F4),
+    format("fib(4) = F: F = ~w~n", [F4]),
+    fib(s(s(s(s(s(0))))), F5),
+    format("fib(5) = F: F = ~w~n", [F5]),
+    fib(N, s(s(0))),
+    format("fib(N) = 2: N = ~w~n", [N]),
+
+    quotient(s(s(s(0))), s(s(0)), Q),
+    format("3 // 2 = Q: Q = ~w~n", [Q]),
+    quotient(s(s(s(s(0)))), s(s(0)), Q2),
+    format("4 // 2 = Q: Q = ~w~n", [Q2]),
+    quotient(s(0), s(s(0)), Q3),
+    format("1 // 2 = Q: Q = ~w~n", [Q3]).

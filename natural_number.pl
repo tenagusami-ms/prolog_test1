@@ -1,9 +1,9 @@
 %!  後者関数sで表した自然数（0, s(0), s(s(0)), ...）のモジュール。
 
 :- module(natural_number,
-    [exp/3, factorial/2, gcd/3,
+    [even/1, exp/3, factorial/2, fib/2, gcd/3,
     less_than/2, less_than_or_equal_to/2, min/3, mod/3, mod2/3,
-    natural_number/1, plus/3, times/3]).
+    natural_number/1, odd/1, plus/3, quotient/3, times/3]).
 
 
 natural_number(0).
@@ -60,3 +60,31 @@ gcd(X, Y, G) :-
     less_than(0, Y),
     mod(X, Y, REMAINDER),
     gcd(Y, REMAINDER, G).
+
+
+% exercise for section 3.1
+even(0).
+even(s(s(X))) :- even(X).
+
+odd(s(0)).
+odd(s(s(X))) :- odd(X).
+
+fib(0, 0).
+fib(s(0), s(0)).
+fib(s(s(N)), F) :-
+    fib(s(N), F1),
+    fib(N, F2),
+    plus(F1, F2, F).
+
+
+
+%quotient(X, s(0), X).
+quotient(X, Y, 0) :-
+    less_than(0, Y),
+    less_than(X, Y).
+quotient(X, Y, s(Q)) :-
+    less_than(0, Y),
+    plus(XX, Y, X),
+    quotient(XX, Y, Q).
+
+
