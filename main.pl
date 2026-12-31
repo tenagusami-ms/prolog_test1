@@ -4,12 +4,18 @@
 
 :- module(main, [main/0]).
 :- use_module(natural_number).
+:- use_module(list).
 
 %!  main is det.
 %
 %   エントリポイント。足し算・引き算・和の分解を、同じ add/3 で行う。
 
 main :-
+    %sec_3_1_number,
+    sec_3_2_list.
+
+
+sec_3_1_number :-
     natural_number(0),
     natural_number(s(0)),
     natural_number(s(s(0))),
@@ -102,3 +108,11 @@ main :-
     format("4 // 2 = Q: Q = ~w~n", [Q2]),
     quotient(s(0), s(s(0)), Q3),
     format("1 // 2 = Q: Q = ~w~n", [Q3]).
+
+
+sec_3_2_list :-
+    list([]),
+    list([s(0), s(s(0))]),
+    list([a, b, c]),
+    member(a, [a, b, c]),
+    member(b, [a, b, c]).
