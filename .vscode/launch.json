@@ -2,16 +2,20 @@
   "version": "0.2.0",
   "configurations": [
     {
-      // main.pl の main/0 をターミナルで実行する（ブレークポイントは使えない）。
+      // main.pl の main/0 を実行し、結果をデバッグコンソールに出す
+      // （ブレークポイントは使えない）。
       // Prolog 拡張のデバッガ（type: prolog）は、:- module のあるファイルを
-      // 読み込めずエラーになるので、任意のコマンドを実行できる
-      // VS Code 組み込みの node-terminal を使う。
+      // 読み込めずエラーになるので、VS Code 組み込みの node で swipl を起動する。
+      // node-terminal だと、実行が終わってもデバッグ状態が続いてしまう。
       "name": "Prolog: main.pl を実行",
-      "type": "node-terminal",
+      "type": "node",
       "request": "launch",
-      // シェルの初期化（.zshrc 等）で cd されると cwd の指定が効かないので、
-      // 絶対パスで渡す。
-      "command": "swipl -g main -t halt \"${workspaceFolder}/main.pl\""
+      "runtimeExecutable": "swipl",
+      "runtimeArgs": ["-g", "main", "-t", "halt", "${workspaceFolder}/main.pl"],
+      "cwd": "${workspaceFolder}",
+      "console": "internalConsole",
+      "outputCapture": "std",
+      "internalConsoleOptions": "openOnSessionStart"
     }
   ]
 }
