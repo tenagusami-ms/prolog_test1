@@ -17,6 +17,9 @@ main :-
     less_than_or_equal_to(0, s(0)),
     less_than_or_equal_to(s(0), s(s(0))),
     less_than_or_equal_to(0, s(s(0))),
+    less_than(0, s(0)),
+    less_than(s(0), s(s(0))),
+    less_than(0, s(s(0))),
 
     plus(s(s(0)), s(0), Z),
     format("2 + 1 = Z: Z = ~w~n", [Z]),
@@ -54,4 +57,21 @@ main :-
     min(s(s(0)), s(s(s(0))), Min),
     format("min(2, 3) = Min: Min = ~w~n", [Min]),
     min(s(s(s(0))), s(s(0)), Min2),
-    format("min(3, 2) = Min: Min = ~w~n", [Min2]).
+    format("min(3, 2) = Min: Min = ~w~n", [Min2]),
+
+    mod(s(s(0)), s(s(0)), Z5),
+    format("2 mod 2 = Z: Z = ~w~n", [Z5]),
+    mod(s(s(s(0))), s(s(0)), Z6),
+    format("3 mod 2 = Z: Z = ~w~n", [Z6]),
+    (less_than_or_equal_to(Y5, s(s(s(0)))), mod(s(s(s(0))), Y5, s(0))),
+    format("3 mod Y = 1: Y = ~w~n", [Y5]),
+
+    mod2(s(s(0)), s(s(0)), Z7),
+    format("2 mod 2 = Z: Z = ~w~n", [Z7]),
+    mod2(s(s(s(0))), s(s(0)), Z8),
+    format("3 mod 2 = Z: Z = ~w~n", [Z8]),
+    (less_than_or_equal_to(Y6, s(s(s(0)))), mod2(s(s(s(0))), Y6, s(0))),
+    format("3 mod Y = 1: Y = ~w~n", [Y6]),
+
+    gcd(s(s(0)), s(s(s(0))), G),
+    format("gcd(2, 3) = G: G = ~w~n", [G]).
