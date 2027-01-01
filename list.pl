@@ -1,6 +1,10 @@
 :- module(list, [
-    adjacent/3, append/3, double/2, len/2, list/1, last/2, reverse/2,
-    sublist/2, subsequence/2, summation/2, summation2/2]).
+    adjacent/3, append/3, delete/3, double/2,
+    insertion_sort/2,
+    len/2, list/1, last/2,
+    permutation_sort/2, quick_sort/2, reverse/2,
+    select/3, sublist/2, subsequence/2, substitute/4,
+    summation/2, summation2/2]).
 :- use_module(natural_number).
 
 list([]).
@@ -70,3 +74,67 @@ summation([N|Ns], Sum) :- summation(Ns, Sum1), plus(Sum1, N, Sum).
 summation2([], 0).
 summation2([0|Ns], Sum) :- summation2(Ns, Sum).
 summation2([s(N)|Ns], s(Sum)) :- summation2([N|Ns], Sum).
+
+
+% Program 3.18
+delete([X|Xs], X, Ys) :-delete(Xs, X, Ys).
+delete([X|Xs], Z, [X|Ys]) :- X \= Z, delete(Xs, Z, Ys).
+delete([], _, []).
+
+% Program 3.19: select an element from a list
+select(X, [X|Xs], Xs).
+select(X, [Y|Ys], [Y|Zs]) :- select(X, Ys, Zs).
+
+% Program 3.20: permutation  sort
+permutation_sort(Xs, Ys) :-
+    permutation(Xs, Ys),
+    ordered(Ys).
+permutation(Xs, [Z|Zs]) :-
+    select(Z, Xs, Xs_selected),
+    permutation(Xs_selected, Zs).
+permutation([], []).
+
+ordered([]).
+ordered([_]).
+ordered([X,Y|Xs]) :-
+    less_than_or_equal_to(X,Y),
+    ordered([Y|Xs]).
+
+%Program 3.21: insertion sort
+insertion_sort([X|Xs], Ys) :- insertion_sort(Xs, Zs), insert(X, Zs, Ys).
+insertion_sort([], []).
+
+insert(X, [], [X]).
+insert(X, [Y|Ys], [Y|Zs]) :- less_than(Y, X), insert(X, Ys, Zs).
+insert(X, [Y|Ys], [X,Y|Ys]) :- less_than_or_equal_to(X, Y).
+
+
+% Program 3.22: quick sort
+quick_sort([X|Xs], Ys) :-
+    partition(Xs, X, Littles, Bigs),
+    quick_sort(Littles, SortedLittles),
+    quick_sort(Bigs, SortedBigs),
+    append(SortedLittles, [X|SortedBigs], Ys).
+quick_sort([], []).
+
+partition([], _, [], []).
+partition([X|Xs], Y, [X|Ls], Bs) :-
+    less_than_or_equal_to(X, Y),
+    partition(Xs, Y, Ls, Bs).
+partition([X|Xs], Y, Ls, [X|Bs]) :-
+    less_than(Y, X),
+    partition(Xs, Y, Ls, Bs).
+
+
+% Exercises for Section 3.3
+% (i): substitute
+substitute(X, Y, [X|L1], [Y|L2]) :- substitute(X, Y, L1, L2).
+substitute(X, Y, [Z|L1], [Z|L2]) :- Z \= X, substitute(X, Y, L1, L2).
+substitute(_, _, [], []).
+
+% (iii): no doubles
+no_doubles([X|L1], [X|L2]) :-  no_doubles(L1, L2), \+ member(X, L2).
+no_doubles([X|L1], L2) :- no_doubles(L1, L2), member(X, L2).
+no_doubles([], []).
+
+% (iv): even and odd permutations

@@ -83,7 +83,7 @@ sec_3_1_number :-
     gcd(s(s(0)), s(s(s(0))), G),
     format("gcd(2, 3) = G: G = ~w~n", [G]),
 
-    %even(s(0)),
+    \+even(s(0)),
     even(0),
     even(s(s(0))),
     odd(s(0)),
@@ -112,6 +112,7 @@ sec_3_1_number :-
 
 
 sec_3_2_list :-
+    % Section 3.2
     list([]),
     list([s(0), s(s(0))]),
     list([a, b, c]),
@@ -124,12 +125,32 @@ sec_3_2_list :-
     len([], 0),
     len([a, b, c], s(s(s(0)))),
 
+    % Exercises for section 3.2
     subsequence([a, b], [a, b, c]),
     subsequence([b, c], [a, b, c]),
     subsequence([], [a, b, c]),
-
     double([a, b, c], [a, a, b, b, c, c]),
     summation([], 0),
     summation([s(0), s(s(0))], s(s(s(0)))),
     summation2([], 0),
-    summation2([s(0), s(s(0))], s(s(s(0)))).
+    summation2([s(0), s(s(0))], s(s(s(0)))),
+
+    % Section 3.3
+    delete([a, b, c], b, [a, c]),
+    delete([a, b, c], a, [b, c]),
+    delete([a, b, c], c, [a, b]),
+    delete([a, b, c, b], b, [a, c]),
+    select(a, [a, b, c], [b, c]),
+    select(b, [a, b, c], [a, c]),
+    select(c, [a, b, c], [a, b]),
+    select(b, [a, b, c, b], [a, c, b]),
+    permutation_sort([s(s(s(s(s(0))))), 0, s(s(0)), s(s(s(0))), s(0)],
+                    [0, s(0), s(s(0)), s(s(s(0))), s(s(s(s(s(0)))))]),
+    insertion_sort([s(s(s(s(s(0))))), 0, s(s(0)), s(s(s(0))), s(0)],
+                   [0, s(0), s(s(0)), s(s(s(0))), s(s(s(s(s(0)))))]),
+    quick_sort([s(s(s(s(s(0))))), 0, s(s(0)), s(s(s(0))), s(0)],
+               [0, s(0), s(s(0)), s(s(s(0))), s(s(s(s(s(0)))))]),
+    substitute(a, x, [a, b, c, d], [x, b, c, d]),
+    substitute(a, x, [a, b, a, c], [x, b, x, c]),
+    \+ substitute(a, x, [a, b, a, c], [a, b, x, c]),
+    \+ substitute(a, x, [a, b], [x, z]).
