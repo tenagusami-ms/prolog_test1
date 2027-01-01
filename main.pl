@@ -12,7 +12,8 @@
 
 main :-
     %sec_3_1_number,
-    sec_3_2_list.
+    sec_3_2_list,
+    format("all predicates are true. execution finished normally.~n").
 
 
 sec_3_1_number :-
@@ -115,4 +116,9 @@ sec_3_2_list :-
     list([s(0), s(s(0))]),
     list([a, b, c]),
     member(a, [a, b, c]),
-    member(b, [a, b, c]).
+    member(b, [a, b, c]),
+    adjacent(a, b, [a, b, c]),
+    last(c, [a, b, c]),
+    reverse([a, b, c], [c, b, a]),
+    len([], 0),
+    len([a, b, c], s(s(s(0)))).
