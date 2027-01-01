@@ -118,7 +118,18 @@ sec_3_2_list :-
     member(a, [a, b, c]),
     member(b, [a, b, c]),
     adjacent(a, b, [a, b, c]),
+    adjacent(b, c, [a, b, c]),
     last(c, [a, b, c]),
     reverse([a, b, c], [c, b, a]),
     len([], 0),
-    len([a, b, c], s(s(s(0)))).
+    len([a, b, c], s(s(s(0)))),
+
+    subsequence([a, b], [a, b, c]),
+    subsequence([b, c], [a, b, c]),
+    subsequence([], [a, b, c]),
+
+    double([a, b, c], [a, a, b, b, c, c]),
+    summation([], 0),
+    summation([s(0), s(s(0))], s(s(s(0)))),
+    summation2([], 0),
+    summation2([s(0), s(s(0))], s(s(s(0)))).
