@@ -153,4 +153,10 @@ sec_3_2_list :-
     substitute(a, x, [a, b, c, d], [x, b, c, d]),
     substitute(a, x, [a, b, a, c], [x, b, x, c]),
     \+ substitute(a, x, [a, b, a, c], [a, b, x, c]),
-    \+ substitute(a, x, [a, b], [x, z]).
+    \+ substitute(a, x, [a, b], [x, z]),
+
+    even_permutation([a, b, c, d], [a, b, c, d]),
+    even_permutation([a,b,c], [c, a, b]),
+    \+ even_permutation([b, a, c, d], [a, b, c, d]),
+    odd_permutation([a, b, c], [b, a, c]),
+    odd_permutation([b, a, c, d], [a, b, c, d]).

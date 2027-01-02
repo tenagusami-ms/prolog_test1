@@ -1,7 +1,8 @@
 :- module(list, [
     adjacent/3, append/3, delete/3, double/2,
+    even_permutation/2,
     insertion_sort/2,
-    len/2, list/1, last/2,
+    len/2, list/1, last/2, odd_permutation/2,
     permutation_sort/2, quick_sort/2, reverse/2,
     select/3, sublist/2, subsequence/2, substitute/4,
     summation/2, summation2/2]).
@@ -138,3 +139,14 @@ no_doubles([X|L1], L2) :- no_doubles(L1, L2), member(X, L2).
 no_doubles([], []).
 
 % (iv): even and odd permutations
+even_permutation([], []).
+even_permutation([Z|Zs], List) :- select_even(Z, List, Rest), even_permutation(Zs, Rest).
+even_permutation([Z|Zs], List) :- select_odd(Z, List, Rest), odd_permutation(Zs, Rest).
+
+odd_permutation([Z|Zs], List) :- select_even(Z, List, Rest), odd_permutation(Zs, Rest).
+odd_permutation([Z|Zs], List) :- select_odd(Z, List, Rest), even_permutation(Zs, Rest).
+
+% 前に偶数個 / 奇数個の要素がある X を取り出す
+select_even(X, [X|Xs], Xs).
+select_even(X, [Y|Ys], [Y|Zs]) :- select_odd(X, Ys, Zs).
+select_odd(X, [Y|Ys], [Y|Zs]) :- select_even(X, Ys, Zs).
