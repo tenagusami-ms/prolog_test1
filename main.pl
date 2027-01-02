@@ -159,4 +159,8 @@ sec_3_2_list :-
     even_permutation([a,b,c], [c, a, b]),
     \+ even_permutation([b, a, c, d], [a, b, c, d]),
     odd_permutation([a, b, c], [b, a, c]),
-    odd_permutation([b, a, c, d], [a, b, c, d]).
+    odd_permutation([b, a, c, d], [a, b, c, d]),
+
+    merge_sort([s(s(s(0))), s(0), s(s(0))], [s(0), s(s(0)), s(s(s(0)))]),
+    merge_sort([s(s(s(s(s(0))))), 0, s(s(0)), s(s(s(0))), s(0)],
+                [0, s(0), s(s(0)), s(s(s(0))), s(s(s(s(s(0)))))]).

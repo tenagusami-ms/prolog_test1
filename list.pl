@@ -2,7 +2,7 @@
     adjacent/3, append/3, delete/3, double/2,
     even_permutation/2,
     insertion_sort/2,
-    len/2, list/1, last/2, odd_permutation/2,
+    len/2, list/1, last/2, merge_sort/2, odd_permutation/2,
     permutation_sort/2, quick_sort/2, reverse/2,
     select/3, sublist/2, subsequence/2, substitute/4,
     summation/2, summation2/2]).
@@ -150,3 +150,29 @@ odd_permutation([Z|Zs], List) :- select_odd(Z, List, Rest), even_permutation(Zs,
 select_even(X, [X|Xs], Xs).
 select_even(X, [Y|Ys], [Y|Zs]) :- select_odd(X, Ys, Zs).
 select_odd(X, [Y|Ys], [Y|Zs]) :- select_even(X, Ys, Zs).
+
+% (v) merge sort
+merge_sort([], []).
+merge_sort([X], [X]).
+merge_sort([X1, X2|Xs], Sorted) :-
+    split([X1, X2|Xs], S1s, S2s),
+    merge_sort(S1s, S1s_sorted),
+    merge_sort(S2s, S2s_sorted),
+    merge(S1s_sorted, S2s_sorted, Sorted).
+
+merge([X|Xs], [Y|Ys], [X|Previous]) :-
+    less_than(X, Y),
+    merge(Xs, [Y|Ys], Previous).
+merge([X|Xs], [Y|Ys], [Y|Previous]) :-
+    less_than_or_equal_to(Y, X),
+    merge([X|Xs], Ys, Previous).
+merge([X|Xs], [], [X|Xs]).
+merge([], [Y|Ys], [Y|Ys]).
+merge([], [], []).
+
+split([], [], []).
+split([X], [X], []).
+split([X, Y|XYs], [X|Xs], [Y|Ys]) :- split(XYs, Xs, Ys).
+
+
+% (vi) kth largest element
